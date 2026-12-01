@@ -1,19 +1,111 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="Taskmnger.css">
-    </head>
-    <body>
-        <header>
-            <h1>Task Manager</h1>
-        </header>
-        <div class="card">
-            <input type="text" id="task" placeholder="Enter task">
-            <input type="submit" value="Submit" id="submit">
-            <input type="submit" value="Display" id="display">
-            <input type="submit" value="Clear All" id="clear">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Task Manager</title>
+    <link rel="stylesheet" href="Taskmnger.css">
+</head>
+<body>
+
+    <header>
+        <h1>Task Manager</h1>
+        <p>Organise your day, one task at a time.</p>
+    </header>
+
+    <!-- Task Form -->
+
+<!-- Dashboard Statistics -->
+<section class="dashboard">
+
+    <h2>Dashboard Overview</h2>
+    <p>Track your productivity and manage your tasks.</p>
+
+    <div class="stats-container">
+
+        <div class="stat-card total">
+            <h3>Total Tasks</h3>
+            <span id="totalTasks">0</span>
         </div>
-        <div id="card"></div>
-        <script src="Taskmnger.js"></script>
-    </body>
+
+        <div class="stat-card pending">
+            <h3>Pending</h3>
+            <span id="pendingTasks">0</span>
+        </div>
+
+        <div class="stat-card completed">
+            <h3>Completed</h3>
+            <span id="completedTasks">0</span>
+        </div>
+
+        <div class="stat-card overdue">
+            <h3>Overdue</h3>
+            <span id="overdueTasks">0</span>
+        </div>
+
+    </div>
+
+</section>
+
+    <div class="card">
+
+        <input
+    type="text"
+    id="task"
+    placeholder="Enter task title"
+    required
+    minlength="3"
+    maxlength="50"
+>
+
+       <textarea
+    id="description"
+    placeholder="Enter task description"
+    maxlength="200"
+></textarea>
+
+        <div class="form-row">
+            <div>
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate">
+            </div>
+
+            <div>
+                <label for="priority">Priority</label>
+                <select id="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-buttons">
+            <button id="submit">Add Task</button>
+            <button id="display">Display Tasks</button>
+            <button id="clear">Clear All</button>
+        </div>
+
+    </div>
+
+    <!-- Task List -->
+    <div class="filter-buttons">
+        <div class="search-container">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tasks by title..."
+    >
+</div>
+    <button class="filter-btn active" data-filter="All">All Tasks</button>
+    <button class="filter-btn" data-filter="Pending">Pending</button>
+    <button class="filter-btn" data-filter="Completed">Completed</button>
+</div>
+
+<div id="card"></div>
+
+    <script src="Taskmnger.js"></script>
+
+</body>
 </html>

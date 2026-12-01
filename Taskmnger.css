@@ -1,3 +1,8 @@
+
+/* =================================
+   1. GLOBAL STYLES
+================================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,196 +10,524 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F5F3E8;
+    color: #344E41;
     min-height: 100vh;
+    padding-bottom: 50px;
 }
+
+/* =================================
+   2. HEADER
+================================= */
 
 header {
     text-align: center;
-    padding: 40px 20px 25px;
+    padding: 45px 20px 30px;
 }
 
 header h1 {
     font-size: 38px;
-    color: #a78bfa;
+    font-weight: 750;
+    color: #344E41;
+    letter-spacing: -1px;
 }
 
-.card {
-    width: 700px;
-    max-width: 90%;
-    margin: 20px auto;
-    padding: 20px;
-
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 14px;
-
-    display: flex;
-    gap: 10px;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+header h1::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: #588157;
+    border-radius: 10px;
+    margin: 14px auto 0;
 }
 
-#task {
-    flex: 1;
-    padding: 13px;
-
-    background: #0f172a;
-    color: white;
-
-    border: 1px solid #475569;
-    border-radius: 8px;
-
-    outline: none;
+header p {
+    color: #647568;
+    margin-top: 12px;
     font-size: 15px;
 }
 
-#task:focus {
-    border-color: #a78bfa;
+/* =================================
+   3. TASK FORM
+================================= */
+
+/* Dashboard Overview */
+
+.dashboard {
+    width: 900px;
+    max-width: 92%;
+    margin: 35px auto;
 }
 
-#task::placeholder {
-    color: #94a3b8;
+.dashboard h2 {
+    font-size: 25px;
+    color: #344E41;
+    margin-bottom: 8px;
 }
 
-#submit,
-#display,
-#clear {
-    padding: 12px 16px;
+.dashboard > p {
+    color: #647568;
+    margin-bottom: 22px;
+}
 
-    border: none;
-    border-radius: 8px;
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
 
-    color: white;
-    font-weight: bold;
+.stat-card {
+    padding: 22px;
+    border-radius: 13px;
+    background: white;
+    border: 1px solid #DDE5D5;
+    box-shadow: 0 4px 12px rgba(52,78,65,0.05);
+}
 
-    cursor: pointer;
+.stat-card h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card span {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.total { border-top: 4px solid #588157; }
+.pending { border-top: 4px solid #D6A344; }
+.completed { border-top: 4px solid #74A87A; }
+.overdue { border-top: 4px solid #D66B62; }
+
+@media(max-width: 650px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.card {
+    width: 750px;
+    max-width: 92%;
+    margin: 20px auto;
+    padding: 24px;
+
+    background: #FFFDF5;
+    border: 1px solid #DDE5D5;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    box-shadow: 0 5px 20px rgba(52, 78, 65, 0.08);
+}
+
+/* =================================
+   4. INPUT FIELDS
+================================= */
+
+#task,
+#description,
+#dueDate,
+#priority {
+    width: 100%;
+    padding: 13px 15px;
+
+    background: #FFFFFF;
+    color: #344E41;
+
+    border: 1px solid #D5DED0;
+    border-radius: 9px;
+
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
 
     transition: 0.2s;
 }
 
+#task:focus,
+#description:focus,
+#dueDate:focus,
+#priority:focus {
+    border-color: #588157;
+    box-shadow: 0 0 0 3px rgba(88, 129, 87, 0.12);
+}
+
+#task::placeholder,
+#description::placeholder {
+    color: #94A398;
+}
+
+/* Description */
+
+#description {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* =================================
+   5. DATE AND PRIORITY
+================================= */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+}
+
+.form-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-row label {
+    color: #344E41;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =================================
+   6. FORM BUTTONS
+================================= */
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 13px;
+
+    border: none;
+    border-radius: 9px;
+
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Add Task */
+
 #submit {
-    background: #7c3aed;
-}
-
-#display {
-    background: #0891b2;
-}
-
-#clear {
-    background: #475569;
+    background: #588157;
 }
 
 #submit:hover {
-    background: #6d28d9;
+    background: #3F7044;
     transform: translateY(-2px);
+}
+
+/* Display Tasks */
+
+#display {
+    background: #6B806A;
 }
 
 #display:hover {
-    background: #0e7490;
+    background: #526B52;
     transform: translateY(-2px);
+}
+
+/* Clear All */
+
+#clear {
+    background: #C76B62;
 }
 
 #clear:hover {
-    background: #dc2626;
+    background: #AD5149;
     transform: translateY(-2px);
 }
 
+/* =================================
+   7. TASK LIST CONTAINER
+================================= */
+
 #card {
-    width: 700px;
-    max-width: 90%;
-    margin: 25px auto;
+    width: 750px;
+    max-width: 92%;
+    margin: 30px auto;
 }
 
-#card > div {
+/* =================================
+   8. INDIVIDUAL TASK CARDS
+================================= */
+
+.task-item {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
 
-    padding: 16px;
-    margin-bottom: 12px;
+    padding: 22px;
+    margin-bottom: 15px;
 
-    background: #1e293b;
+    background: #FFFFFF;
 
-    border: 1px solid #334155;
-    border-radius: 10px;
+    border: 1px solid #DDE5D5;
+    border-left: 5px solid #588157;
+    border-radius: 14px;
+
+    color: #344E41;
+
+    box-shadow: 0 4px 15px rgba(52, 78, 65, 0.07);
 
     transition: 0.2s;
 }
 
-#card > div:hover {
+.task-item:hover {
     transform: translateY(-3px);
-    border-color: #8b5cf6;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+    box-shadow: 0 8px 20px rgba(52, 78, 65, 0.12);
 }
 
-#card p {
-    flex: 1;
-    font-size: 16px;
-    color: #e2e8f0;
-    word-break: break-word;
+/* Task Title */
+
+.task-item h3 {
+    color: #344E41;
+    font-size: 19px;
+    font-weight: 650;
 }
 
-#card button {
-    padding: 8px 12px;
+/* Task Description */
 
-    border: none;
-    border-radius: 6px;
+.task-item .task-description {
+    color: #647568;
+    font-size: 14px;
+    line-height: 1.5;
+}
 
-    color: white;
+/* Due Date */
+
+.task-item .task-date {
+    color: #588157;
+    font-size: 13px;
+}
+
+/* =================================
+   9. PRIORITY LABELS
+================================= */
+
+.priority {
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
     font-weight: bold;
+}
+
+/* High Priority */
+
+.priority.high {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Medium Priority */
+
+.priority.medium {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+/* Low Priority */
+
+.priority.low {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+/* =================================
+   10. TASK ACTION BUTTONS
+================================= */
+
+.task-item button {
+    border: none;
+    padding: 9px 15px;
+
+    border-radius: 7px;
 
     cursor: pointer;
+    font-weight: 600;
 
     transition: 0.2s;
 }
 
-#card button:first-of-type {
-    background: #10b981;
+/* Status Button */
+
+.task-item .status-button {
+    background: #E5F0E3;
+    color: #3F7044;
 }
 
-#card button:first-of-type:hover {
-    background: #059669;
-    transform: scale(1.05);
+.task-item .status-button:hover {
+    background: #CFE3CB;
 }
 
-#card button:last-of-type {
-    background: #475569;
+/* Edit Button */
+
+.task-item .edit-button {
+    background: #E8ECFA;
+    color: #43558A;
 }
 
-#card button:last-of-type:hover {
-    background: #ef4444;
-    transform: scale(1.05);
+.task-item .edit-button:hover {
+    background: #D6DDF5;
 }
+
+/* Delete Button */
+
+.task-item .delete-button {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.task-item .delete-button:hover {
+    background: #FECACA;
+}
+
+/* =================================
+   11. OVERDUE TASK
+================================= */
+
+.overdue-label {
+    color: #B91C1C;
+    background: #FEE2E2;
+
+    padding: 5px 10px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* =================================
+   12. EMPTY TASK LIST
+================================= */
+
+.empty-message {
+    text-align: center;
+    color: #647568;
+
+    padding: 35px;
+
+    background: #FFFDF5;
+    border: 1px solid #DDE5D5;
+    border-radius: 12px;
+}
+
+/* =================================
+   13. BUTTON INTERACTIONS
+================================= */
 
 button:active {
-    transform: scale(0.95);
+    transform: scale(0.97);
 }
+
+/* =================================
+   14. RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 700px) {
 
+    header {
+        padding: 35px 15px 25px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
     .card {
+        padding: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-buttons {
         flex-direction: column;
     }
 
-    #task {
-        width: 100%;
+    .task-item {
+        padding: 17px;
     }
 
-    #submit,
-    #display,
-    #clear {
-        width: 100%;
+    .task-item button {
+        max-width: 100%;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 400px) {
+
+    header h1 {
+        font-size: 26px;
     }
 
-    #card > div {
-        flex-wrap: wrap;
+    .card {
+        max-width: 94%;
     }
 
-    #card p {
-        width: 100%;
-        flex-basis: 100%;
+    #card {
+        max-width: 94%;
     }
+
+    .task-item {
+        padding: 14px;
+    }
+}
+.filter-buttons {
+    width: 750px;
+    max-width: 92%;
+    margin: 25px auto 15px;
+}
+
+.filter-btn {
+    padding: 9px 18px;
+    border: 1px solid #DDE5D5;
+    border-radius: 8px;
+    background: #FFFDF5;
+    color: #344E41;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #588157;
+    color: white;
+    border-color: #588157;
+}
+.search-container {
+    width: 750px;
+    max-width: 92%;
+    margin: 15px auto;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DDE5D5;
+    border-radius: 9px;
+    background: #FFFDF5;
+    color: #344E41;
+    font-size: 14px;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #588157;
+    box-shadow: 0 0 0 3px rgba(88, 129, 87, 0.12);
 }
